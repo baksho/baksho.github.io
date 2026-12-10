@@ -775,7 +775,7 @@ html[data-theme="dark"] .sb-paper-cover {
 }
 // "Personal perspective" heading in the same blue as the paper title, to make it stand out
 .sb-note-body h2.sb-note-persp {
-  color: var(--global-theme-color);
+  color: var(--global-theme-color) !important;
 }
 .sb-note-table {
   overflow-x: auto;
