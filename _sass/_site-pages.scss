@@ -519,6 +519,25 @@ html.sb-modal-open {
   display: flex;
   flex-direction: column;
 }
+// Balanced cards: every card spans the same 9 rows (cover, venue, title, "Takeaway" label, takeaway, "One-line interpretation" label,
+// interpretation, quick-summary button, detailed-notes button) and shares them through a subgrid, so each row is as tall as the tallest
+// card's content. Titles, takeaways, interpretations and both buttons then line up across the cards. Browsers without subgrid keep the
+// flex layout above.
+@supports (grid-template-rows: subgrid) {
+  .sb-rail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(270px, 31%, 360px);
+    grid-template-rows: repeat(9, auto);
+    column-gap: 1.5rem;
+    row-gap: 0;
+  }
+  .sb-paper {
+    display: grid;
+    grid-row: span 9;
+    grid-template-rows: subgrid;
+  }
+}
 .sb-paper-cover {
   --cv-a: hsl(214 70% 92%);
   --cv-b: hsl(232 60% 86%);
