@@ -17,15 +17,15 @@
   author: "Chip Huyen"
   category: academic
   cover: designing-machine-learning-systems.webp
-- title: "Hands-On Large Language Models"
-  author: "Jay Alammar, Maarten Grootendorst"
-  category: academic
-  cover: hands-on-large-language-models.webp
-  status: ongoing
 - title: "Deep Learning for the Life Sciences"
   author: "Bharath Ramsundar, Peter Eastman, Patrick Walters, Vijay Pande"
   category: academic
   cover: deep-learning-for-the-life-sciences.webp
+  status: ongoing
+- title: "Hands-On Large Language Models"
+  author: "Jay Alammar, Maarten Grootendorst"
+  category: academic
+  cover: hands-on-large-language-models.webp
   status: ongoing
 - title: "Build a Large Language Model (From Scratch)"
   author: "Sebastian Raschka"
