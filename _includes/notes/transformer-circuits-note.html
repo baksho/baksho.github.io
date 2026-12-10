@@ -1,0 +1,176 @@
+<p class="sb-note-meta">
+  <strong>Authors</strong>: Nelson Elhage, Neel Nanda, Catherine Olsson, Tom Henighan, Nicholas Joseph, Ben Mann, Amanda Askell, Yuntao Bai, Anna
+  Chen, Tom Conerly, Nova DasSarma, Dawn Drain, Deep Ganguli, Zac Hatfield-Dodds, Danny Hernandez, Andy Jones, Jackson Kernion, Liane Lovitt, Kamal
+  Ndousse, Dario Amodei, Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish, and Chris Olah
+</p>
+<p class="sb-note-meta"><strong>Affiliation/Publication</strong>: Anthropic, December 22, 2021</p>
+<p class="sb-note-meta">
+  <strong>Paper type</strong>: Mechanistic interpretability / theoretical framework with empirical analysis of toy Transformers.
+</p>
+<h2>Problem and Motivation</h2>
+<p>
+  Modern Transformers are powerful, but understanding <em>how</em> they produce a particular prediction is difficult. Looking at attention weights or
+  hidden representations alone does not necessarily reveal the computation performed by the model.
+</p>
+<p>
+  The authors approach this as a reverse-engineering problem: instead of treating a Transformer as a single opaque function, they try to decompose its
+  computation into interpretable components. Their objective is to identify recurring algorithmic structures, or <em>circuits</em>, that explain model
+  behavior.
+</p>
+<p>
+  They deliberately begin with simplified models. The central analysis focuses on decoder-only, attention-only Transformers with zero, one, or two
+  attention layers. The models omit MLP layers and simplify other architectural details. This is important: the paper develops a mathematical
+  framework and demonstrates it on restricted models; it does not claim to fully explain GPT-3 or other large language models.
+</p>
+<h2>Core contributions</h2>
+<p>The paper’s main contributions are:</p>
+<ol>
+  <li>
+    <strong>A path-based mathematical representation of Transformer computation.</strong> The authors show how to expand products of layer operations
+    into sums of end-to-end paths. This makes individual computational routes easier to inspect.
+  </li>
+  <li>
+    <strong>The QK/OV decomposition of attention heads.</strong> They separate the computation determining
+    <em>where a head attends from the computation determining what information it transfers and how that information affects the output</em>.
+  </li>
+  <li>
+    <strong>An analysis of attention-head composition.</strong> They distinguish query, key, and value composition, showing how composing heads can
+    create more expressive computations.
+  </li>
+  <li>
+    <strong>An explanation of induction heads.</strong> They identify a particular two-layer attention-head circuit that implements a general form of
+    in-context copying, helping explain an important mechanism behind in-context learning in their toy models.
+  </li>
+</ol>
+<h2>Method/Approach</h2>
+<h3>1. The residual stream as a communication channel</h3>
+<p>
+  The residual stream is the sum of the original token embedding and the outputs written by preceding layers. Each component reads from it, performs
+  its computation, and adds its result back.
+</p>
+<p>
+  The authors emphasize its linear, additive structure. A layer's output can be understood as information written into a particular subspace, which
+  later layers can read. Because the residual stream is linear, the authors can multiply together weight matrices to derive
+  <em>virtual weights</em> connecting components across layers.
+</p>
+<p>
+  This is useful because it lets us ask which earlier computations can influence which later computations without having to interpret every
+  intermediate activation directly.
+</p>
+<h3>2. Attention heads as information movement</h3>
+<p>An attention head can be understood as performing two separable operations:</p>
+<ul>
+  <li><strong>Attention pattern</strong>: determines which source token contributes information to a destination token.</li>
+  <li><strong>Value/output transformation</strong>: determines what information is extracted from the source and written to the destination.</li>
+</ul>
+<p>The combined value/output transformation is represented by the OV matrix:</p>
+<p class="sb-eq">\[ \mathbf{W}_{\mathbf{OV}} = \mathbf{W}_{\mathbf{O}}\mathbf{W}_{\mathbf{V}} \]</p>
+<p>The combined query/key transformation is represented by:</p>
+<p class="sb-eq">\[ \mathbf{W}_{\mathbf{QK}} = \mathbf{W}_{\mathbf{Q}}^{\top}\mathbf{W}_{\mathbf{K}} \]</p>
+<p>
+  The QK circuit determines attention scores; the OV circuit determines the effect of attended information on the output. This decomposition is
+  mathematically equivalent to the usual attention computation, but more useful for interpretability.
+</p>
+<h3>3. Path expansion and the hierarchy of toy models</h3>
+<p>
+  The authors expand the model’s matrix products into sums of paths. Each path corresponds to a particular route through the network, and the paths
+  add together to produce the final computation.
+</p>
+<p>They use this to characterize three cases:</p>
+<ul>
+  <li>
+    <strong>Zero-layer Transformer</strong>: predicts next-token probabilities from the current token alone. Its behavior can be represented through
+    bigram statistics.
+  </li>
+  <li>
+    <strong>One-layer attention-only Transformer</strong>: behaves like an ensemble of a bigram model and skip trigram models. A skip-trigram has the
+    form \( A\ldots B \rightarrow C \): the model uses information from an earlier token \( \mathbf{A} \), conditional on the current token \(
+    \mathbf{B} \), to modify the prediction of \( \mathbf{C} \).
+  </li>
+  <li>
+    <strong>Two-layer attention-only Transformer</strong>: can compose attention heads to implement more algorithmic behavior. The authors identify
+    induction heads as a particularly important example.
+  </li>
+</ul>
+<h3>4. Induction heads</h3>
+<p>An induction head implements a pattern of the form:</p>
+<blockquote>
+  <p>
+    If the sequence contains “A B” earlier, and the current token is “A”, attend to the earlier occurrence of “A” and copy the token that followed it,
+    “B”.
+  </p>
+</blockquote>
+<p>The mechanism relies on two complementary computations:</p>
+<ul>
+  <li>A previous-token head helps create a key representation that encodes information about the token preceding a position.</li>
+  <li>
+    An induction head uses its query-key circuit to find a position whose preceding token matches the current token. Its OV circuit then copies the
+    following token's information into the current prediction.
+  </li>
+</ul>
+<p>
+  The paper's mechanistic account predicts that induction heads should have both a copying OV circuit and a same-token-matching QK circuit. The
+  authors examine the relevant circuit properties in their models to check this account.
+</p>
+<h2>Key Results</h2>
+<p>The central results are structural rather than benchmark scores:</p>
+<div class="sb-note-table">
+  <table>
+    <thead>
+      <tr>
+        <th>Model</th>
+        <th>Author’s interpretation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Zero-layer attention model</td>
+        <td>Implement bigram statistics.</td>
+      </tr>
+      <tr>
+        <td>One-layer attention-only model</td>
+        <td>Combines bigram and skip-trigram behavior; can exhibit primitive copying / in-context learning.</td>
+      </tr>
+      <tr>
+        <td>Two-layer attention-only model</td>
+        <td>Uses head composition to implement more sophisticated in-context learning, including induction heads.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  A key distinction is that one-layer models mainly use lookup-like skip-trigram behavior, whereas two-layer models can implement a more general
+  inference-time algorithm through composition.
+</p>
+<p>
+  The authors also find that value composition's second-order virtual-attention-head terms have relatively small marginal effects in the particular
+  small two-layer model they analyse. They explicitly caution that this does not establish that Q- or K-composition is unimportant, nor that the same
+  result holds in larger models.
+</p>
+<h2>Limitations and Open Questions</h2>
+<p>The authors acknowledged the following limitations in the paper:</p>
+<ul>
+  <li>
+    The analysis focuses heavily on attention-only Transformers and omits MLP layers in most of the work. The authors identify understanding MLPs as a
+    major weakness.
+  </li>
+  <li>The models are highly simplified compared with modern language models.</li>
+  <li>The authors do not claim to have fully reverse-engineered larger models.</li>
+  <li>
+    Some interpretations of circuit matrices are difficult because the resulting vocabulary-scale matrices can be enormous, and weights may be
+    redundant or difficult to compare directly.
+  </li>
+  <li>The authors acknowledge that their working eigenvalue-based statistics for identifying copying and matching matrices may not be optimal.</li>
+</ul>
+<h2 class="sb-note-persp">Personal perspective</h2>
+<p>
+  The paper provides a powerful foundational framework for analyzing neural networks in terms of computational circuits rather than only input-output
+  behavior, by converting opaque model computations into objects that can be inspected mathematically. However, there is a significant gap between
+  identifying a circuit in a simplified model and establishing that the same circuit explains a meaningful behavior in a large, pretrained
+  Transformer. The authors explicitly identify induction heads as a mechanism worth investigating in larger models.
+</p>
+<p>
+  The paper also illustrates why interpretability is not simply a matter of visualizing attention maps. A convincing mechanistic explanation needs to
+  account for the complete computational pathway, including how information is written, moved, composed, and eventually affects logits. This paper is
+  an initial step, not a complete explanation of in-context learning.
+</p>

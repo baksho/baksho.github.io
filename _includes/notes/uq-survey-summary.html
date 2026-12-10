@@ -1,0 +1,32 @@
+<p class="sb-note-meta">
+  <strong>Authors</strong>: Wenchong He, Zhe Jiang, Tingsong Xiao, Zelin Xu, and Yukun Li.<br />
+  <strong>Venue</strong>: ACM Computing Surveys, Vol. 58, No. 7, Article 179, February 2026<br />
+  <strong>DOI</strong>: <a href="https://doi.org/10.1145/3786319">10.1145/3786319</a><br />
+  <strong>Paper type</strong>: Survey
+</p>
+<p>
+  <strong>Problem</strong>: Deep neural networks can produce incorrect but overconfident predictions. Existing UQ surveys often categorize methods by
+  architecture or Bayesian formulation, without clearly explaining which uncertainty sources they capture.
+</p>
+<p>
+  <strong>Core idea</strong>: The authors organize UQ methods according to whether they estimate model uncertainty (epistemic), data uncertainty
+  (aleatoric), or both. They review Bayesian neural networks, ensembles, distance-aware models, predictive distributions, generative models,
+  evidential learning, and conformal prediction.
+</p>
+<p>
+  <strong>Main results</strong>: The survey provides a comparative taxonomy rather than proposing a new algorithm. It explains how different methods
+  address uncertainty and where they are useful: model uncertainty is particularly relevant to OOD detection and active learning, while both
+  uncertainty types matter in deep reinforcement learning.
+</p>
+<p>
+  <strong>Caveats</strong>: There is no single best UQ method. Ensembles and BNNs can be computationally expensive; generative models require
+  sampling; evidential learning can be difficult to train; and conformal prediction's standard coverage guarantee relies on exchangeability.
+</p>
+<p>
+  <strong>Takeaway</strong>: Choosing a UQ method should begin with identifying the source of uncertainty in the application, rather than selecting a
+  method solely because it is Bayesian, ensemble-based, or computationally convenient.
+</p>
+<p>
+  <strong>One-line interpretation</strong>: Reliable uncertainty estimation requires understanding not only how uncertain a prediction is, but also
+  where that uncertainty comes from.
+</p>

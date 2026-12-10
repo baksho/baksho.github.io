@@ -1,0 +1,240 @@
+<p class="sb-note-meta"><strong>Authors</strong>: Wenchong He, Zhe Jiang, Tingsong Xiao, Zelin Xu, and Yukun Li.</p>
+<p class="sb-note-meta"><strong>Venue</strong>: ACM Computing Surveys, Vol. 58, No. 7, Article 179, February 2026</p>
+<p class="sb-note-meta"><strong>DOI</strong>: <a href="https://doi.org/10.1145/3786319">10.1145/3786319</a></p>
+<p class="sb-note-meta"><strong>Paper type</strong>: Survey</p>
+<h2>Problem and Motivation</h2>
+<p>
+  Deep neural networks can make incorrect predictions while assigning them high confidence. This is especially problematic in applications such as
+  medical diagnosis, autonomous driving, and disaster response, where an unreliable prediction can have serious consequences.
+</p>
+<p>
+  Uncertainty quantification (UQ) aims to estimate how uncertain a model's predictions are, not merely how accurate they are. The authors argue that
+  earlier surveys often categorize UQ methods by network architecture or Bayesian formulation, without sufficiently explaining
+  <em>which sources of uncertainty</em> each method captures. That makes it harder to select an appropriate method for a particular application.
+</p>
+<p>
+  The survey addresses this gap by organizing methods according to whether they estimate <strong>model uncertainty</strong>,
+  <strong>data uncertainty</strong>, or <strong>both</strong>. It also examines UQ in practical ML problems and identifies research directions.
+</p>
+<h2>Core contributions</h2>
+<p>The authors explicitly contribute:</p>
+<ol>
+  <li>A taxonomy of deep-learning UQ methods based on their underlying uncertainty sources.</li>
+  <li>A discussion of practical UQ applications, including medical diagnosis, geoscience, transportation, and NLP.</li>
+  <li>A comparison of the advantages and disadvantages of methods for model uncertainty, data uncertainty, and their combination.</li>
+  <li>An examination of UQ in out-of-distribution (OOD) detection, active learning, and deep reinforcement learning.</li>
+  <li>A discussion of future research directions involving large language models, scientific simulations, structured outputs, and explainability.</li>
+</ol>
+<h2>Method/Approach</h2>
+<p>The survey begins by distinguishing two fundamental sources of uncertainty.</p>
+<h3>Model uncertainty (epistemic uncertainty)</h3>
+<p>Model uncertainty arises from limitations in the model's knowledge or learning process. The authors identify three overlapping sources:</p>
+<ul>
+  <li><strong>Model-family uncertainty</strong>: the selected architecture or hypothesis space may not be appropriate.</li>
+  <li>
+    <strong>Parameter-learning uncertainty</strong>: limited training data or imperfect optimization means the learned parameters may not represent
+    the best solution.
+  </li>
+  <li><strong>Distribution-related uncertainty</strong>: training and inference data may come from different distributions, as in OOD scenarios.</li>
+</ul>
+<p>It is generally considered reducible when additional relevant evidence or data becomes available.</p>
+<h3>Data uncertainty (aleatoric uncertainty)</h3>
+<p>
+  Data uncertainty arises from inherent randomness, noise, or ambiguity in the data. Examples include sensor noise, measurement errors, and ambiguous
+  class labels.
+</p>
+<p>
+  The authors consider it irreducible in the sense that simply adding more training samples does not eliminate the underlying randomness. In
+  regression, they distinguish:
+</p>
+<ul>
+  <li><strong>Homoscedastic noise</strong>: noise variance is constant across inputs.</li>
+  <li><strong>Heteroscedastic noise</strong>: noise variance depends on the input.</li>
+</ul>
+<p>These distinctions matter because the appropriate UQ technique depends on the source of uncertainty, not just the model architecture.</p>
+<h3>Methods for model uncertainty</h3>
+<p>The survey groups these methods into three broad categories:</p>
+<div class="sb-note-table">
+  <table>
+    <thead>
+      <tr>
+        <th>Method Family</th>
+        <th>Basic Idea</th>
+        <th>Main Consideration</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bayesian neural networks (BNNs)</td>
+        <td>Represent uncertainty over model parameters through a posterior distribution.</td>
+        <td>Principled parameter uncertainty, but posterior inference is challenging.</td>
+      </tr>
+      <tr>
+        <td>Ensemble models</td>
+        <td>Train multiple models, often with different initializations, specifications, or data subsets, and use prediction disagreement.</td>
+        <td>Flexible and often effective, but computationally expensive.</td>
+      </tr>
+      <tr>
+        <td>Sample-distribution / distance-aware models</td>
+        <td>Learn feature representations in which distance or density can help identify unfamiliar inputs.</td>
+        <td>Useful for distribution shift, but learning a meaningful distance-aware representation is difficult.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  For BNNs, the survey discusses approaches including Laplace approximation, variational inference, and Markov chain Monte Carlo (MCMC). It also
+  covers deep Gaussian processes. The important distinction is that BNNs model uncertainty over parameters, whereas ensembles can reflect differences
+  across model specifications and training outcomes.
+</p>
+<h3>Methods for data uncertainty</h3>
+<p>The survey divides these into two main groups.</p>
+<p><strong>Deep discriminative models</strong> directly predict a conditional distribution \( p(y \mid x,\ \theta) \).</p>
+<ul>
+  <li>Parametric approaches assume a distribution family, such as a Gaussian, and predict its parameters.</li>
+  <li>Non-parametric approaches estimate prediction intervals without committing to a fixed parametric output distribution.</li>
+</ul>
+<p>
+  Their main advantage is simplicity and the fact that they do not necessarily require changing the network architecture. Their limitation is that
+  standard discriminative approaches are not well suited to uncertainty in complex structured outputs.
+</p>
+<p><strong>Deep generative models</strong> learn distributions over outputs and can be useful for structured predictions. The survey discusses:</p>
+<ul>
+  <li>Variational autoencoders (VAEs): comparatively stable training and probabilistic outputs, but less expressive than some alternatives.</li>
+  <li>Generative adversarial networks (GANs): greater expressiveness, but training instability and a less explicit probabilistic framework.</li>
+  <li>Diffusion models: expressive probabilistic modelling, but high computational cost.</li>
+</ul>
+<p>The survey notes that generative approaches generally require multiple output samples to estimate uncertainty.</p>
+<h3>Methods for both model and data uncertainty</h3>
+<p>The authors discuss three approaches:</p>
+<ul>
+  <li>
+    <strong>Combining methods</strong>: for example, combining a BNN or ensemble with a predictive distribution or prediction interval. This can
+    capture both uncertainty sources, but often requires multiple forward passes and additional storage.
+  </li>
+  <li>
+    <strong>Evidential deep learning</strong>: a single deterministic network predicts class-wise evidence, which parameterizes a Dirichlet
+    distribution over class probabilities. The framework aims to distinguish data and model uncertainty without repeated forward passes.
+  </li>
+  <li>
+    <strong>Conformal prediction</strong>: constructs prediction sets or intervals with a marginal coverage guarantee under exchangeability. The
+    central guarantee is:
+  </li>
+</ul>
+<p class="sb-eq">\[ \mathbb{P}\left( y \in \mathcal{C}(x) \right) \geq 1 - \alpha \]</p>
+<p>
+  Here, \( \mathcal{C}(x) \) is the prediction set and \( 1 - \alpha \) is the target coverage level. This is a statistical coverage guarantee, not a
+  guarantee that every individual prediction set is equally informative or that coverage remains valid under arbitrary distribution shift.
+</p>
+<h2>Key Results and comparisons</h2>
+<p>
+  This is a survey, not a paper proposing and evaluating one new UQ algorithm. Its key results are therefore its taxonomy and comparative synthesis,
+  rather than a single benchmark score.
+</p>
+<p>The authors' comparisons can be summarized as follows:</p>
+<div class="sb-note-table">
+  <table>
+    <thead>
+      <tr>
+        <th>UQ family</th>
+        <th>Strength</th>
+        <th>Main limitation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>BNNs</td>
+        <td>Represent uncertainty over model parameters.</td>
+        <td>Approximate posterior inference can be difficult.</td>
+      </tr>
+      <tr>
+        <td>Ensembles</td>
+        <td>Capture variation across models and often work well for OOD detection.</td>
+        <td>High computation and storage costs.</td>
+      </tr>
+      <tr>
+        <td>Distance-aware models</td>
+        <td>Address uncertainty associated with unfamiliar sample distributions.</td>
+        <td>Learning useful distance-aware representations is challenging.</td>
+      </tr>
+      <tr>
+        <td>Discriminative predictive distributions</td>
+        <td>Simple approach to data uncertainty.</td>
+        <td>Distributional assumptions or limited suitability for structured outputs.</td>
+      </tr>
+      <tr>
+        <td>Generative models</td>
+        <td>Can represent uncertainty in structured outputs.</td>
+        <td>Multiple sampling steps; training or computational challenges.</td>
+      </tr>
+      <tr>
+        <td>Evidential learning</td>
+        <td>Estimates both uncertainty types with a single forward pass.</td>
+        <td>Difficult training and assumptions about the evidence distribution.</td>
+      </tr>
+      <tr>
+        <td>Conformal prediction</td>
+        <td>Model-agnostic marginal coverage guarantees under exchangeability.</td>
+        <td>Guarantee depends on the exchangeability assumption.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  The paper also discusses evaluation metrics: expected calibration error (ECE), smooth ECE, AUROC, Brier score, and adaptive calibration error (ACE).
+  These capture different properties. For example, ECE assesses calibration, AUROC assesses how well uncertainty ranks incorrect predictions, and the
+  Brier score evaluates probabilistic prediction quality. They should not be treated as interchangeable measures of UQ quality.
+</p>
+<h2>Applications and future directions</h2>
+<p>The survey connects UQ methods to three important ML problems:</p>
+<ul>
+  <li>
+    <strong>OOD detection</strong>: primarily concerns model uncertainty, because the model may not generalize to inputs outside its training
+    distribution. BNNs, ensembles, distance-aware models, and evidential approaches are discussed.
+  </li>
+  <li>
+    <strong>Active learning</strong>: model uncertainty is particularly useful for selecting samples to label. High data uncertainty may reflect
+    irreducible ambiguity, whereas high model uncertainty can indicate that additional labelled examples would improve learning.
+  </li>
+  <li>
+    <strong>Deep reinforcement learning</strong>: both uncertainty types matter. Data uncertainty reflects stochastic rewards and transitions; model
+    uncertainty reflects insufficient knowledge of the state space and policy. The latter is relevant to exploration.
+  </li>
+</ul>
+<p>
+  The authors identify future directions including UQ for LLM hallucinations, UQ in scientific simulations, structured outputs such as graphs and
+  spatiotemporal data, and combining UQ with explainability. For LLMs, they discuss token-probability, self-knowledge, and sampling-based strategies,
+  while highlighting the challenge of aligning confidence with actual correctness.
+</p>
+<h2>Limitations and Open Questions</h2>
+<p>The authors acknowledged and highlighted several limitations:</p>
+<ul>
+  <li>BNNs and ensembles can be computationally expensive.</li>
+  <li>Distance-aware approaches require suitable feature representations.</li>
+  <li>Generative approaches often require multiple samples and can be computationally demanding.</li>
+  <li>Evidential learning can be difficult to train and may require OOD examples to learn useful representations.</li>
+  <li>Conformal prediction relies on exchangeability for its standard coverage guarantee.</li>
+  <li>
+    LLM uncertainty estimation remains challenging because token-level probabilities may not adequately represent uncertainty over semantic meaning or
+    factual correctness.
+  </li>
+</ul>
+<h2 class="sb-note-persp">Personal perspective</h2>
+<p>
+  The source-based taxonomy is useful, but the distinction between aleatoric and epistemic uncertainty is not always clean in real applications.
+  Limited data can make an apparently noisy region difficult to distinguish from an intrinsically ambiguous one. Likewise, a model can be uncertain
+  because of distribution shift, but a numerical uncertainty score does not by itself identify the cause of that shift.
+</p>
+<p>
+  The survey is strongest as a map of the field and a guide to method selection. It is not a controlled empirical comparison in which all methods are
+  evaluated on the same datasets, models, and metrics. Its method comparisons should therefore be read as a literature synthesis, not as a universal
+  ranking.
+</p>
+<p>
+  The survey includes ECE and other metrics, and emphasizes that confidence should align with actual correctness. This connects directly to the
+  calibration problem studied by Guo et al. in <em>On Calibration of Modern Neural Networks</em>.
+</p>
+<p>
+  UQ is one component of trustworthy prediction, particularly when a system must detect unfamiliar inputs or defer uncertain cases. The survey treats
+  combining UQ and explainability as an open research direction, rather than claiming that uncertainty scores explain a model's reasoning.
+</p>

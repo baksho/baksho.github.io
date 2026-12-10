@@ -3,6 +3,8 @@
 #   _includes/notes/<id>-summary.html   the full quick summary (opens in the pop-up)
 #   _includes/notes/<id>-note.html      the detailed research note
 #   _pages/notes/<id>.md                the page for the detailed note (permalink /notes/<id>/)
+# Optional per paper: cover: <file in assets/img/notes/>  screenshot of the paper's first page, shown instead of the typographic cover
+#                     link_label: Paper                    label for the link when the paper has no DOI (default: DOI)
 - id: calibration
   title: On Calibration of Modern Neural Networks
   authors: Chuan Guo, Geoff Pleiss, Yu Sun, and Kilian Q. Weinberger
@@ -21,3 +23,22 @@
   glyph: "⌘  ◇  ⊹"
   takeaway: AI's greatest potential lies not simply in predicting outcomes, but in helping scientists generate, evaluate, and test hypotheses more efficiently. Realizing that potential requires reliable methods, scientific knowledge, rigorous validation, and collaboration across disciplines.
   interpretation: This paper provides a conceptual map of how AI can transform scientific discovery, while explaining why predictive performance alone is not enough to establish scientific reliability or understanding.
+- id: uq-survey
+  title: A Survey on Uncertainty Quantification Methods for Deep Learning
+  authors: Wenchong He, Zhe Jiang, Tingsong Xiao, Zelin Xu, and Yukun Li
+  venue: ACM Computing Surveys 2026
+  doi: https://doi.org/10.1145/3786319
+  category: trustworthy-ml
+  glyph: "∿  σ  ◌"
+  takeaway: Choosing a UQ method should begin with identifying the source of uncertainty in the application, rather than selecting a method solely because it is Bayesian, ensemble-based, or computationally convenient.
+  interpretation: Reliable uncertainty estimation requires understanding not only how uncertain a prediction is, but also where that uncertainty comes from.
+- id: transformer-circuits
+  title: A Mathematical Framework for Transformer Circuits
+  authors: Nelson Elhage, Neel Nanda, Catherine Olsson, and colleagues
+  venue: Anthropic 2021
+  doi: https://transformer-circuits.pub/2021/framework/index.html
+  link_label: Paper
+  category: trustworthy-ml
+  glyph: "⊕  ⌁  ⊗"
+  takeaway: Transformer behavior can sometimes be understood as a collection of interacting computational circuits. The paper gives a mathematical vocabulary for identifying and analyzing those circuits.
+  interpretation: The paper shows how to move from treating attention as a black-box operation to analyzing Transformers as compositions of interpretable information-processing circuits.

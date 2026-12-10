@@ -1,0 +1,33 @@
+<p class="sb-note-meta">
+  <strong>Authors</strong>: Nelson Elhage, Neel Nanda, Catherine Olsson, Tom Henighan, Nicholas Joseph, Ben Mann, Amanda Askell, Yuntao Bai, Anna
+  Chen, Tom Conerly, Nova DasSarma, Dawn Drain, Deep Ganguli, Zac Hatfield-Dodds, Danny Hernandez, Andy Jones, Jackson Kernion, Liane Lovitt, Kamal
+  Ndousse, Dario Amodei, Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish, and Chris Olah.<br />
+  <strong>Affiliation/Publication</strong>: Anthropic, December 22, 2021<br />
+  <strong>Paper type</strong>: Mechanistic interpretability / theoretical framework with empirical analysis of toy Transformers.
+</p>
+<p>
+  <strong>Problem</strong>: Transformer language models are difficult to interpret internally. Their attention weights and hidden states do not
+  automatically explain the computations responsible for their predictions.
+</p>
+<p>
+  <strong>Core idea</strong>: The authors developed a mathematical framework that decomposes Transformer computation into interpretable paths. They
+  separate attention into QK circuits, which determine where information is retrieved, and OV circuits, which determine what information is
+  transferred and how it affects output logits.
+</p>
+<p>
+  <strong>Main results</strong>: In simplified attention-only models, zero-layer Transformers implement bigram statistics; one-layer models combine
+  bigram and skip-trigram behavior; and two-layer models can compose attention heads to implement more sophisticated algorithms. The key example is
+  the <em>induction head</em>, which detects a repeated token sequence and copies the token that followed its earlier occurrence.
+</p>
+<p>
+  <strong>Caveats</strong>: Most of the analysis excludes MLP layers and uses toy models. The authors do not claim to have fully reverse-engineered
+  large language models. Results about particular composition mechanisms should not be generalized beyond the models studied.
+</p>
+<p>
+  <strong>Takeaway</strong>: Transformer behavior can sometimes be understood as a collection of interacting computational circuits. The paper gives a
+  mathematical vocabulary for identifying and analyzing those circuits.
+</p>
+<p>
+  <strong>One-line interpretation</strong>: The paper shows how to move from treating attention as a black-box operation to analyzing Transformers as
+  compositions of interpretable information-processing circuits.
+</p>

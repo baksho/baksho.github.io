@@ -560,6 +560,18 @@ html[data-theme="dark"] .sb-paper-cover {
     --cv-ink: hsl(165 40% 92%);
   }
 }
+// cover made from a screenshot of the paper's first page: fitted to the card width, top-aligned so the title stays visible
+.sb-paper-cover.sb-paper-cover-img {
+  padding: 0;
+  background: #fff;
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+}
 .sb-cover-top,
 .sb-cover-bottom {
   position: relative;
@@ -760,6 +772,10 @@ html[data-theme="dark"] .sb-paper-cover {
     overflow-x: auto;
     text-align: center;
   }
+}
+// "Personal perspective" heading in the same blue as the paper title, to make it stand out
+.sb-note-body h2.sb-note-persp {
+  color: var(--global-theme-color);
 }
 .sb-note-table {
   overflow-x: auto;

@@ -26,13 +26,15 @@ nav: false
 <div class="sb-rail" tabindex="0" aria-label="{{ cat.title }} papers">
 {% for p in cat_papers %}
 <article class="sb-paper">
-<button type="button" class="sb-paper-cover sb-sum-open sb-cover-{{ cat.id }}" data-sum="sum-{{ p.id }}" aria-label="Open the quick summary of {{ p.title }}">
+{% if p.cover %}<button type="button" class="sb-paper-cover sb-paper-cover-img sb-sum-open" data-sum="sum-{{ p.id }}" aria-label="Open the quick summary of {{ p.title }}">
+<img src="{{ '/assets/img/notes/' | append: p.cover | relative_url }}" alt="First page of the paper {{ p.title | escape }}" loading="lazy">
+</button>{% else %}<button type="button" class="sb-paper-cover sb-sum-open sb-cover-{{ cat.id }}" data-sum="sum-{{ p.id }}" aria-label="Open the quick summary of {{ p.title }}">
 <span class="sb-cover-top">{{ cat.title }}</span>
 <span class="sb-cover-title">{{ p.title }}</span>
 <span class="sb-cover-bottom">{{ p.venue }}</span>
 <span class="sb-cover-art" aria-hidden="true">{{ p.glyph }}</span>
-</button>
-<p class="sb-paper-meta">{{ p.venue }} &middot; <a href="{{ p.doi }}" target="_blank" rel="noopener">DOI &#8599;</a></p>
+</button>{% endif %}
+<p class="sb-paper-meta">{{ p.venue }} &middot; <a href="{{ p.doi }}" target="_blank" rel="noopener">{{ p.link_label | default: 'DOI' }} &#8599;</a></p>
 <h3 class="sb-paper-title"><button type="button" class="sb-sum-open" data-sum="sum-{{ p.id }}">{{ p.title }}</button></h3>
 <p class="sb-paper-label">Takeaway</p>
 <p class="sb-paper-text">{{ p.takeaway }}</p>
