@@ -10,10 +10,20 @@ layout: default
     <h1 class="post-title">
       {{ page.title }}
       {% if page.cv_pdf %}
-        <a href="{{ page.cv_pdf | relative_url }}" target="_blank" rel="noopener noreferrer" class="float-right" aria-label="Download the CV as PDF" title="Download the CV as PDF"><i class="fa-solid fa-file-pdf"></i></a>
+        <a
+          href="{{ page.cv_pdf | relative_url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="float-right"
+          aria-label="Download the CV as PDF"
+          title="Download the CV as PDF"
+          ><i class="fa-solid fa-file-pdf"></i
+        ></a>
       {% endif %}
     </h1>
-    {% if page.description %}<p class="post-description">{{ page.description }}</p>{% endif %}
+    {% if page.description %}
+      <p class="post-description">{{ page.description }}</p>
+    {% endif %}
   </header>
 
   <article>
@@ -28,13 +38,17 @@ layout: default
       <a class="anchor" id="education"></a>
       <div class="card mt-3 p-3 sb-cv-card">
         <h3 class="card-title font-weight-medium">Education</h3>
-        {% for e in cv.education %}{% include cv_entry.liquid e=e %}{% endfor %}
+        {% for e in cv.education -%}
+          {%- include cv_entry.liquid e=e -%}
+        {%- endfor %}
       </div>
 
       <a class="anchor" id="research-experience"></a>
       <div class="card mt-3 p-3 sb-cv-card">
         <h3 class="card-title font-weight-medium">Research Experience</h3>
-        {% for e in cv.research %}{% include cv_entry.liquid e=e %}{% endfor %}
+        {% for e in cv.research -%}
+          {%- include cv_entry.liquid e=e -%}
+        {%- endfor %}
       </div>
 
       <a class="anchor" id="publications"></a>
@@ -52,7 +66,9 @@ layout: default
       <a class="anchor" id="industry-experience"></a>
       <div class="card mt-3 p-3 sb-cv-card">
         <h3 class="card-title font-weight-medium">Industry Experience</h3>
-        {% for e in cv.industry %}{% include cv_entry.liquid e=e %}{% endfor %}
+        {% for e in cv.industry -%}
+          {%- include cv_entry.liquid e=e -%}
+        {%- endfor %}
       </div>
 
       <a class="anchor" id="technical-skills"></a>

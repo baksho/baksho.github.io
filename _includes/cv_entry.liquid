@@ -3,14 +3,18 @@
 {% endcomment %}
 <div class="sb-cv-entry">
   <div class="sb-cv-when">
-    <span class="sb-cv-date">{{ include.e.start }} &ndash; {% if include.e.end %}{{ include.e.end }}{% else %}Ongoing{% endif %}</span>
+    <span class="sb-cv-date">
+      {{- include.e.start }} &ndash; {% if include.e.end %}{{ include.e.end }}{% else %}Ongoing{% endif -%}
+    </span>
     {% if include.e.location %}
       <span class="sb-cv-loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ include.e.location }}</span>
     {% endif %}
   </div>
   <div class="sb-cv-what">
     <h4 class="sb-cv-role" data-toc-skip>{{ include.e.title }}</h4>
-    {% if include.e.org %}<p class="sb-cv-org">{{ include.e.org }}</p>{% endif %}
+    {% if include.e.org %}
+      <p class="sb-cv-org">{{ include.e.org }}</p>
+    {% endif %}
     {% for line in include.e.lines %}
       <p class="sb-cv-line">{{ line | markdownify | remove: '<p>' | remove: '</p>' | replace: '$', '<span>$</span>' }}</p>
     {% endfor %}

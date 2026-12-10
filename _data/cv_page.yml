@@ -89,8 +89,6 @@ publications:
       - label: Demo
         url: https://huggingface.co/spaces/suvinavabasak/CoDHy
 
-
-
 industry:
   - start: Aug 2024
     end: Feb 2025
@@ -143,4 +141,3 @@ awards:
     text: Excellence Award (Q3–Q4, FY19); Customer Centricity Award (Q1, FY23).
   - title: Industry recognition, Ericsson.
     text: Spot Award (Q3, FY16).
-

@@ -16,6 +16,6 @@ links:
 stack: DNABERT, Nucleotide Transformer, LoRA (PEFT)
 ---
 
-I benchmarked encoder-only pretrained Transformer models for binary antimicrobial resistance prediction in *Staphylococcus aureus* against Cefoxitin, using pbp4 gene sequences. The project analyzed learned sequence representations and classification performance across architectures, including LoRA-based parameter-efficient fine-tuning of pretrained biological sequence models.
+I benchmarked encoder-only pretrained Transformer models for binary antimicrobial resistance prediction in _Staphylococcus aureus_ against Cefoxitin, using pbp4 gene sequences. The project analyzed learned sequence representations and classification performance across architectures, including LoRA-based parameter-efficient fine-tuning of pretrained biological sequence models.
 
 This project gave me hands-on experience with biological sequence modeling and with adapting pretrained Transformers to a genomics classification task.

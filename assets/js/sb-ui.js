@@ -125,7 +125,8 @@
     if (e.key === "Escape" && openModal) close();
   });
   // a link such as /projects/#proj-3 opens that project directly
-  if (/^#proj-\d+$/.test(location.hash)) document.addEventListener("DOMContentLoaded", function () {
-    open(location.hash.slice(1));
-  });
+  if (/^#proj-\d+$/.test(location.hash))
+    document.addEventListener("DOMContentLoaded", function () {
+      open(location.hash.slice(1));
+    });
 })();
